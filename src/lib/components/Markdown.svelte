@@ -66,7 +66,7 @@
 				{:else if inlineToken.type === 'link'}
 					<a
 						href={inlineToken.href}
-						class="text-gbluelight-500 hover:underline font-medium"
+						class="font-medium text-gbluelight-500 hover:underline"
 						target="_blank"
 						rel="noopener noreferrer"
 					>
@@ -77,7 +77,7 @@
 						{/if}
 					</a>
 				{:else if inlineToken.type === 'codespan'}
-					<code class="bg-muted/60 rounded px-1 py-0.5 text-xs font-mono">{inlineToken.text}</code>
+					<code class="rounded bg-muted/60 px-1 py-0.5 font-mono text-xs">{inlineToken.text}</code>
 				{:else if inlineToken.type === 'del'}
 					<del>{@render renderInline(inlineToken.tokens)}</del>
 				{:else if inlineToken.type === 'br'}
@@ -85,7 +85,7 @@
 				{:else if (inlineToken.type === 'text' || inlineToken.type === 'paragraph') && hasNestedTokens(inlineToken)}
 					{@render renderInline(inlineToken.tokens)}
 				{:else if isListToken(inlineToken)}
-					<ul class="list-disc ml-5 space-y-1 text-sm">
+					<ul class="ml-5 list-disc space-y-1 text-sm">
 						{#each inlineToken.items as nestedItem, nestedIdx (nestedIdx)}
 							<li>
 								{#if hasNestedTokens(nestedItem)}
@@ -110,15 +110,15 @@
 	{#each tokens as token, index (index)}
 		{#if token.type === 'heading'}
 			{#if token.depth === 1}
-				<h1 class="lg:text-2xl font-bold tracking-tight text-foreground">
+				<h1 class="font-bold tracking-tight text-foreground lg:text-2xl">
 					{@render renderInline(token.tokens)}
 				</h1>
 			{:else if token.depth === 2}
-				<h2 class="lg:text-xl font-semibold tracking-tight text-foreground">
+				<h2 class="font-semibold tracking-tight text-foreground lg:text-xl">
 					{@render renderInline(token.tokens)}
 				</h2>
 			{:else}
-				<h3 class="lg:text-lg font-semibold tracking-tight text-foreground">
+				<h3 class="font-semibold tracking-tight text-foreground lg:text-lg">
 					{@render renderInline(token.tokens)}
 				</h3>
 			{/if}
@@ -132,7 +132,7 @@
 			</p>
 		{:else if isListToken(token)}
 			{#if token.ordered}
-				<ol class="list-decimal lg:ml-5 space-y-1 text-sm" start={token.start || 1}>
+				<ol class="list-decimal space-y-1 text-sm lg:ml-5" start={token.start || 1}>
 					{#each token.items as item, itemIdx (itemIdx)}
 						<li class="ml-4">
 							{#if hasNestedTokens(item)}
@@ -144,7 +144,7 @@
 					{/each}
 				</ol>
 			{:else}
-				<ul class="list-disc ml-5 space-y-1 text-sm">
+				<ul class="ml-5 list-disc space-y-1 text-sm">
 					{#each token.items as item, itemIdx (itemIdx)}
 						<li class="lg:ml-12">
 							{#if hasNestedTokens(item)}
@@ -158,11 +158,11 @@
 			{/if}
 		{:else if isTableToken(token)}
 			<div class="my-4 w-full overflow-x-auto rounded-lg border border-border bg-background/50">
-				<table class="w-full text-left text-xs border-collapse">
+				<table class="w-full border-collapse text-left text-xs">
 					<thead>
 						<tr class="border-b border-border bg-muted/40 transition-colors">
 							{#each token.header as headerCell, hIdx (hIdx)}
-								<th class="p-3 font-semibold tracking-wide bg-gbluedark-500 text-white">
+								<th class="bg-gbluedark-500 p-3 font-semibold tracking-wide text-white">
 									{@render renderInline(headerCell.tokens)}
 								</th>
 							{/each}
@@ -170,9 +170,9 @@
 					</thead>
 					<tbody class="divide-y divide-border/60">
 						{#each token.rows as row, rIdx (rIdx)}
-							<tr class="hover:bg-muted/20 transition-colors">
+							<tr class="transition-colors hover:bg-muted/20">
 								{#each row as cell, cIdx (cIdx)}
-									<td class="p-3 text-muted-foreground align-top">
+									<td class="p-3 align-top text-muted-foreground">
 										{@render renderInline(cell.tokens)}
 									</td>
 								{/each}

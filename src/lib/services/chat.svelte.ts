@@ -1,4 +1,4 @@
-import { getCurrentTime } from '$lib/utils/chatHelpers';
+import { getCurrentTime } from '#lib/utils/chatHelpers.ts';
 export interface UIMessage {
 	id: number;
 	role: 'user' | 'assistant';

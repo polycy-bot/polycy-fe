@@ -1,5 +1,5 @@
 import { json } from '@sveltejs/kit';
-import { env } from '$env/dynamic/private';
+import { GEMINI_API_KEY } from '$app/env/private';
 import { GoogleGenAI } from '@google/genai';
 import type { RequestHandler } from './$types';
 import { getContextByKeyword } from './context';
@@ -11,14 +11,14 @@ export const config = {
 
 export const POST: RequestHandler = async ({ request }) => {
 	try {
-		const apiKey = env.GEMINI_API_KEY;
+		const apiKey = GEMINI_API_KEY;
 		if (!apiKey) {
 			return json(
 				{ error: 'Server Configuration Error: GEMINI_API_KEY is not defined.' },
 				{ status: 500 }
 			);
 		}
-		const ai = new GoogleGenAI({ apiKey: apiKey });
+		const ai = new GoogleGenAI({ apiKey });
 		const data = await request.json().catch(() => ({}));
 		const conversationHistory = data.messages;
 		if (!conversationHistory || !Array.isArray(conversationHistory)) {

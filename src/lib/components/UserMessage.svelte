@@ -1,6 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import * as Card from '$lib/components/ui/card/index.js';
+	import * as Card from '#lib/components/ui/card/index.js';
 	import Markdown from './Markdown.svelte';
 
 	let {
@@ -12,9 +12,9 @@
 	} = $props();
 </script>
 
-<div class="flex w-full justify-end items-start space-x-3">
+<div class="flex w-full items-start justify-end space-x-3">
 	<Card.Root
-		class="max-w-[90%] border-none bg-primary text-primary-foreground shadow-sm rounded-2xl rounded-tr-none overflow-hidden"
+		class="max-w-[90%] overflow-hidden rounded-2xl rounded-tr-none border-none bg-primary text-primary-foreground shadow-sm"
 	>
 		<Card.Content class="text-sm leading-relaxed">
 			<p>
@@ -33,7 +33,7 @@
 	</Card.Root>
 
 	<div
-		class="bg-secondary text-secondary-foreground flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold shadow-sm"
+		class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary text-xs font-bold text-secondary-foreground shadow-sm"
 	>
 		U
 	</div>

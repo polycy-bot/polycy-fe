@@ -2,9 +2,9 @@
 	import AssistantMessage from './AssistantMessage.svelte';
 	import ChatInputComponent from './ChatInputComponent.svelte';
 	import UserMessage from './UserMessage.svelte';
-	import { Button } from '$lib/components/ui/button/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
 	import { Send } from '@lucide/svelte';
-	import { chatService } from '$lib/services/chat.svelte';
+	import { chatService } from '#lib/services/chat.svelte.ts';
 
 	let inputValue = $state('');
 	let chatContainer = $state<HTMLDivElement | null>(null);
@@ -26,9 +26,9 @@
 </script>
 
 <div
-	class="bg-background border-border flex flex-1 flex-col w-full rounded-b-2xl border shadow-xl overflow-hidden mx-auto"
+	class="mx-auto flex w-full flex-1 flex-col overflow-hidden rounded-b-2xl border border-border bg-background shadow-xl"
 >
-	<div bind:this={chatContainer} class="flex-1 overflow-y-auto p-2 scrollbar-thin">
+	<div bind:this={chatContainer} class="flex-1 scrollbar-thin overflow-y-auto p-2">
 		{#each chatService.messages as msg (msg.id)}
 			{#if msg.role === 'assistant'}
 				<AssistantMessage message={msg.text || 'Thinking...'} timestamp={msg.timestamp} />
@@ -38,14 +38,14 @@
 		{/each}
 	</div>
 
-	<div class="bg-card border-border border-t p-4">
+	<div class="border-t border-border bg-card p-4">
 		<form class="flex items-center space-x-2" onsubmit={handleSendMessage}>
 			<ChatInputComponent bind:value={inputValue} disabled={chatService.isStreaming} />
 			<Button
 				type="submit"
 				size="icon"
 				disabled={chatService.isStreaming || !inputValue.trim()}
-				class="rounded-xl shrink-0"
+				class="shrink-0 rounded-xl"
 			>
 				<Send class="h-5 w-5" />
 				<span class="sr-only">Send Message</span>

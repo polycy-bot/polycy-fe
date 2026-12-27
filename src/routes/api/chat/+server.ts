@@ -4,10 +4,6 @@ import type { RequestHandler } from './$types';
 import { getContextByKeyword } from './context';
 import { buildSystemInstruction, formatGeminiHistory } from './prompt';
 
-export const config = {
-	runtime: 'edge'
-};
-
 export const POST: RequestHandler = async ({ request }) => {
 	try {
 		const apiKey = GEMINI_API_KEY;

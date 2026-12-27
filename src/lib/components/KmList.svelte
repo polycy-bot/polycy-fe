@@ -45,7 +45,7 @@
 				class="px-2 py-1.5 text-xs text-muted-foreground"
 			>
 				{#each filteredKnowledge as item (item.id)}
-					{@const snippet = getMatchedSnippet(item.content, uiState.searchInput)}
+					{const snippet = $derived(getMatchedSnippet(item.content, uiState.searchInput))}
 					<Command.Item
 						value="{item.id} {item.title} {item.category} {snippet}"
 						onSelect={() => uiState.navigateToDetail(item)}

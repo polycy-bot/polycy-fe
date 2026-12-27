@@ -1,12 +1,12 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import * as Command from '$lib/components/ui/command/index.js';
-	import * as Dialog from '$lib/components/ui/dialog/index.js';
-	import { Button } from '$lib/components/ui/button/index.js';
-	import { uiState } from '$lib/stores/uiState.svelte';
+	import * as Command from '#lib/components/ui/command/index.js';
+	import * as Dialog from '#lib/components/ui/dialog/index.js';
+	import { Button } from '#lib/components/ui/button/index.js';
+	import { uiState } from '#lib/stores/uiState.svelte.ts';
 	import { MessageSquarePlus } from '@lucide/svelte';
 	import Markdown from './Markdown.svelte';
-	import { chatService } from '$lib/services/chat.svelte';
+	import { chatService } from '#lib/services/chat.svelte.ts';
 	import SearchButton from './SearchButton.svelte';
 	import KmSearchInput from './KmSearchInput.svelte';
 	import KmList from './KmList.svelte';
@@ -56,24 +56,24 @@
 
 <Dialog.Root open={uiState.open} onOpenChange={(isOpen) => (uiState.open = isOpen)}>
 	<Dialog.Content
-		class="border-border bg-popover text-popover-foreground p-0 shadow-2xl rounded-xl overflow-hidden gap-0 min-w-[70vw] flex"
+		class="flex min-w-[70vw] gap-0 overflow-hidden rounded-xl border-border bg-popover p-0 text-popover-foreground shadow-2xl"
 	>
 		{#if uiState.activeView === 'list'}
-			<Command.Root class="flex flex-col h-full">
+			<Command.Root class="flex h-full flex-col">
 				<KmSearchInput />
 				<KmList />
 			</Command.Root>
 		{:else if uiState.activeView === 'detail' && uiState.selectedItem}
-			<div class="flex flex-col max-h-[95vh] w-full">
+			<div class="flex max-h-[95vh] w-full flex-col">
 				<KmActionHeader />
-				<div class="flex-1 overflow-y-auto p-6 space-y-5">
+				<div class="flex-1 space-y-5 overflow-y-auto p-6">
 					<KmTitle id={uiState.selectedItem.id} title={uiState.selectedItem.title} />
 					{#if uiState.selectedItem.revisionHistory && uiState.selectedItem.revisionHistory.length > 0}
 						<KmRevisionTable revisionHistory={uiState.selectedItem.revisionHistory} />
 					{/if}
 					<Markdown content={uiState.selectedItem.content} />
 				</div>
-				<div class="border-t border-border bg-card p-4 flex items-center justify-end space-x-3">
+				<div class="flex items-center justify-end space-x-3 border-t border-border bg-card p-4">
 					<Button variant="ghost" size="sm" onclick={uiState.backToList}>Cancel</Button>
 					<Button size="sm" onclick={handleActionPrompt} class="space-x-1.5">
 						<MessageSquarePlus class="h-4 w-4" />

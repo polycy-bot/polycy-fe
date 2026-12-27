@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Input } from '$lib/components/ui/input/index.js';
-	import { uiState } from '$lib/stores/uiState.svelte';
+	import { Input } from '#lib/components/ui/input/index.js';
+	import { uiState } from '#lib/stores/uiState.svelte.ts';
 	import { Search } from '@lucide/svelte';
 </script>
 

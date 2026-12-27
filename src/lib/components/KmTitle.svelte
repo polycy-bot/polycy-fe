@@ -10,7 +10,7 @@
 	<h2 class="text-xl font-bold tracking-tight text-foreground">
 		{title}
 	</h2>
-	<p class="text-xs text-muted-foreground mt-0.5">
-		ID Ref: <span class="font-mono bg-muted px-1 py-0.5 rounded text-[11px]">{id}</span>
+	<p class="mt-0.5 text-xs text-muted-foreground">
+		ID Ref: <span class="rounded bg-muted px-1 py-0.5 font-mono text-[11px]">{id}</span>
 	</p>
 </div>

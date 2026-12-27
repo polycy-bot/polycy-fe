@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Input } from '$lib/components/ui/input/index.js';
+	import { Input } from '#lib/components/ui/input/index.js';
 	let {
 		value = $bindable(),
 		disabled = false
@@ -16,5 +16,5 @@
 	placeholder={disabled
 		? 'Awaiting model response stream data...'
 		: 'Ask a policy question (e.g., PS LA 2015/2 time limits)...'}
-	class="flex-1 min-w-0 px-4 py-2.5 "
+	class="min-w-0 flex-1 px-4 py-2.5 "
 />
